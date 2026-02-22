@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <span class="blog-category-badge" style="margin-bottom: 16px;">{{ post.category }}</span>
+        <h1>{{ post.title }}</h1>
+        <ul class="breadcrumb-custom">
+            <li><a href="{{ url_for('index') }}">Accueil</a></li>
+            <li><a href="{{ url_for('blog') }}">Blog</a></li>
+            <li>{{ post.title[:40] }}...</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Blog Detail -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="formation-detail-card fade-in">
+                    <div class="formation-detail-body">
+                        <div class="d-flex gap-3 mb-4" style="font-size: 0.85rem; color: var(--gray);">
+                            {% if post.published_at %}
+                            <span><i class="far fa-calendar"></i> {{ post.published_at.strftime('%d %B %Y') }}</span>
+                            {% endif %}
+                            <span><i class="far fa-eye"></i> {{ post.views }} vues</span>
+                            {% if post.author %}
+                            <span><i class="far fa-user"></i> {{ post.author.full_name }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="blog-content" style="line-height: 1.9; font-size: 1.05rem;">
+                            {{ post.content|safe }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share -->
+                <div class="mt-4 p-4" style="background: var(--light-gray); border-radius: var(--radius);">
+                    <h5 style="margin-bottom: 12px;">Partager cet article</h5>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.url }}" target="_blank" style="background: rgba(230,59,46,0.08); color: var(--primary);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/?text={{ post.title }} - {{ request.url }}" target="_blank" style="background: rgba(230,59,46,0.08); color: var(--primary);"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://twitter.com/intent/tweet?text={{ post.title }}&url={{ request.url }}" target="_blank" style="background: rgba(230,59,46,0.08); color: var(--primary);"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                {% if recent_posts %}
+                <div class="enrollment-sidebar" style="position: static;">
+                    <h4 style="margin-bottom: 20px;">Articles récents</h4>
+                    {% for rp in recent_posts %}
+                    <div style="padding: 16px 0; border-bottom: 1px solid var(--light-gray);">
+                        <span class="blog-category-badge" style="font-size: 0.65rem; margin-bottom: 8px;">{{ rp.category }}</span>
+                        <h5 style="font-size: 0.95rem; margin-bottom: 4px;">
+                            <a href="{{ url_for('blog_detail', slug=rp.slug) }}" style="color: var(--black);">{{ rp.title }}</a>
+                        </h5>
+                        <span style="font-size: 0.8rem; color: var(--gray);">
+                            {{ rp.published_at.strftime('%d/%m/%Y') if rp.published_at else '' }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- CTA Card -->
+                <div class="enrollment-sidebar mt-4" style="position: static; background: linear-gradient(135deg, var(--black), var(--dark-gray)); color: white;">
+                    <h4 style="color: white; margin-bottom: 12px;">Besoin d'aide ?</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px;">
+                        Contactez-nous pour un accompagnement personnalisé
+                    </p>
+                    <a href="https://wa.me/212602739832" class="btn-primary-custom w-100 justify-content-center" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

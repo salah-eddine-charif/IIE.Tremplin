@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Nos Formations{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Nos Formations</h1>
+        <p>Des programmes adaptés à chaque niveau et chaque objectif professionnel</p>
+        <ul class="breadcrumb-custom">
+            <li><a href="{{ url_for('index') }}">Accueil</a></li>
+            <li>Formations</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Formations List -->
+<section class="section-padding">
+    <div class="container">
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <a href="{{ url_for('formations') }}" class="filter-tab {% if current_category == 'all' %}active{% endif %}">Toutes</a>
+            <a href="{{ url_for('formations', category='college') }}" class="filter-tab {% if current_category == 'college' %}active{% endif %}">Collège</a>
+            <a href="{{ url_for('formations', category='lycee') }}" class="filter-tab {% if current_category == 'lycee' %}active{% endif %}">Lycée</a>
+            <a href="{{ url_for('formations', category='universitaire') }}" class="filter-tab {% if current_category == 'universitaire' %}active{% endif %}">Universitaire</a>
+            <a href="{{ url_for('formations', category='informatique') }}" class="filter-tab {% if current_category == 'informatique' %}active{% endif %}">Informatique</a>
+            <a href="{{ url_for('formations', category='datascience') }}" class="filter-tab {% if current_category == 'datascience' %}active{% endif %}">Data Science & IA</a>
+        </div>
+
+        {% if formations %}
+        <div class="row g-4">
+            {% for formation in formations %}
+            <div class="col-lg-4 col-md-6 fade-in">
+                <div class="formation-card">
+                    <div class="formation-card-header">
+                        <span class="formation-category-badge">
+                            {% if formation.category == 'college' %}Collège
+                            {% elif formation.category == 'lycee' %}Lycée
+                            {% elif formation.category == 'universitaire' %}Universitaire
+                            {% elif formation.category == 'informatique' %}Informatique
+                            {% elif formation.category == 'datascience' %}Data Science & IA
+                            {% endif %}
+                        </span>
+                        <h4>{{ formation.title }}</h4>
+                    </div>
+                    <div class="formation-card-body">
+                        <p>{{ formation.description[:150] }}...</p>
+                        <div class="formation-meta">
+                            {% if formation.price %}
+                            <span class="formation-price">{{ formation.price|int }} <span>DH</span></span>
+                            {% endif %}
+                            <a href="{{ url_for('formation_detail', slug=formation.slug) }}" class="btn-primary-custom btn-sm-custom">
+                                Détails <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-search"></i></div>
+            <h4>Aucune formation trouvée</h4>
+            <p>Aucune formation ne correspond à cette catégorie pour le moment.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container text-center position-relative" style="z-index: 1;">
+        <h2>Besoin d'aide pour choisir ?</h2>
+        <p>Contactez-nous pour un conseil personnalisé sur la formation qui vous convient</p>
+        <a href="https://wa.me/212602739832" class="btn-white-custom" target="_blank">
+            <i class="fab fa-whatsapp"></i> Discuter sur WhatsApp
+        </a>
+    </div>
+</section>
+{% endblock %}

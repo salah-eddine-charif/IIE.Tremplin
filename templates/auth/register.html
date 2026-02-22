@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - IIE.Tremplin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {% if category == 'success' %}<i class="fas fa-check-circle"></i>
+            {% elif category == 'error' %}<i class="fas fa-exclamation-circle"></i>
+            {% elif category == 'warning' %}<i class="fas fa-exclamation-triangle"></i>
+            {% else %}<i class="fas fa-info-circle"></i>{% endif %}
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="auth-container">
+        <div class="auth-card" style="max-width: 520px;">
+            <div class="text-center mb-4">
+                <a href="{{ url_for('index') }}" style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--black);">
+                    IIE<span style="color: var(--primary);">.</span>Tremplin
+                </a>
+            </div>
+            <h2 class="text-center">Créer un compte</h2>
+            <p class="auth-subtitle text-center">Rejoignez IIE.Tremplin et accédez à vos formations</p>
+
+            <form method="POST" action="{{ url_for('register') }}" data-validate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Prénom *</label>
+                        <input type="text" name="first_name" class="form-control form-control-custom" placeholder="Votre prénom" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Nom *</label>
+                        <input type="text" name="last_name" class="form-control form-control-custom" placeholder="Votre nom" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label-custom">Email *</label>
+                        <input type="email" name="email" class="form-control form-control-custom" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label-custom">Téléphone</label>
+                        <input type="tel" name="phone" class="form-control form-control-custom" placeholder="06 XX XX XX XX">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Mot de passe *</label>
+                        <input type="password" name="password" class="form-control form-control-custom" placeholder="Min. 6 caractères" required minlength="6">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Confirmer *</label>
+                        <input type="password" name="confirm_password" class="form-control form-control-custom" placeholder="Confirmer le mot de passe" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn-primary-custom w-100 justify-content-center">
+                            <i class="fas fa-user-plus"></i> Créer mon compte
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="auth-divider">Déjà inscrit ?</div>
+
+            <a href="{{ url_for('login') }}" class="btn-outline-custom w-100 justify-content-center">
+                Se connecter
+            </a>
+
+            <div class="text-center mt-4">
+                <a href="{{ url_for('index') }}" style="font-size: 0.9rem; color: var(--gray);">
+                    <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Contactez-nous</h1>
+        <p>Nous sommes à votre écoute pour toute question ou demande d'information</p>
+        <ul class="breadcrumb-custom">
+            <li><a href="{{ url_for('index') }}">Accueil</a></li>
+            <li>Contact</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Contact Info -->
+            <div class="col-lg-5 fade-in">
+                <div class="contact-info-card">
+                    <h3 style="margin-bottom: 24px;">Informations de Contact</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h5>Adresse</h5>
+                            <p>Lotis Hassna 2, Jabrane Khalil Jabrane, El Jadida, Maroc</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h5>Téléphone</h5>
+                            <p>08.08.52.74.91</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div>
+                            <h5>WhatsApp</h5>
+                            <p><a href="https://wa.me/212602739832" target="_blank">06.02.73.98.32</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h5>Email</h5>
+                            <p><a href="mailto:iie.tremplin@gmail.com">iie.tremplin@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h5>Horaires</h5>
+                            <p>Lundi - Samedi : 9h00 - 20h00<br>Dimanche : Fermé</p>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 24px 0;">
+
+                    <h5 style="margin-bottom: 12px;">Suivez-nous</h5>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/profile.php?id=100095525376003" target="_blank" style="background: rgba(230,59,46,0.08); color: var(--primary);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/iie.tremplin/" target="_blank" style="background: rgba(230,59,46,0.08); color: var(--primary);"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/42434845/" target="_blank" style="background: rgba(230,59,46,0.08); color: var(--primary);"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.youtube.com/@iietremplin" target="_blank" style="background: rgba(230,59,46,0.08); color: var(--primary);"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7 fade-in">
+                <div class="contact-info-card">
+                    <h3 style="margin-bottom: 24px;">Envoyez-nous un message</h3>
+                    <form method="POST" action="{{ url_for('contact') }}" data-validate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Nom complet *</label>
+                                <input type="text" name="name" class="form-control form-control-custom" placeholder="Votre nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Email *</label>
+                                <input type="email" name="email" class="form-control form-control-custom" placeholder="votre@email.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Téléphone</label>
+                                <input type="tel" name="phone" class="form-control form-control-custom" placeholder="06 XX XX XX XX">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Sujet *</label>
+                                <select name="subject" class="form-control form-control-custom" required>
+                                    <option value="">Choisir un sujet</option>
+                                    <option value="Inscription">Inscription</option>
+                                    <option value="Information sur les formations">Information sur les formations</option>
+                                    <option value="Tarifs">Tarifs</option>
+                                    <option value="Partenariat">Partenariat</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-custom">Message *</label>
+                                <textarea name="message" class="form-control form-control-custom" rows="5" placeholder="Votre message..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-primary-custom">
+                                    <i class="fas fa-paper-plane"></i> Envoyer le message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section style="padding: 0;">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.5!2d-8.5!3d33.25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDE1JzAwLjAiTiA4wrAzMCcwMC4wIlc!5e0!3m2!1sfr!2sma!4v1"
+        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+</section>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}{{ formation.title }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <span class="formation-category-badge" style="margin-bottom: 16px;">
+            {% if formation.category == 'college' %}Collège
+            {% elif formation.category == 'lycee' %}Lycée
+            {% elif formation.category == 'universitaire' %}Universitaire
+            {% elif formation.category == 'informatique' %}Informatique
+            {% elif formation.category == 'datascience' %}Data Science & IA
+            {% endif %}
+        </span>
+        <h1>{{ formation.title }}</h1>
+        <ul class="breadcrumb-custom">
+            <li><a href="{{ url_for('index') }}">Accueil</a></li>
+            <li><a href="{{ url_for('formations') }}">Formations</a></li>
+            <li>{{ formation.title }}</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Formation Detail -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="formation-detail-card fade-in">
+                    <div class="formation-detail-body">
+                        <!-- Description -->
+                        <h3 style="margin-bottom: 16px;">Description</h3>
+                        <p style="color: var(--gray); line-height: 1.8; margin-bottom: 32px;">{{ formation.description }}</p>
+
+                        <!-- Objectives -->
+                        {% if formation.objectives %}
+                        <h3 style="margin-bottom: 16px;">Objectifs de la formation</h3>
+                        <ul class="program-list" style="margin-bottom: 32px;">
+                            {% for obj in formation.objectives.split('\n') %}
+                            {% if obj.strip() %}
+                            <li>{{ obj.strip() }}</li>
+                            {% endif %}
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+
+                        <!-- Program -->
+                        {% if formation.program %}
+                        <h3 style="margin-bottom: 16px;">Programme</h3>
+                        <ul class="program-list" style="margin-bottom: 32px;">
+                            {% for item in formation.program.split('\n') %}
+                            {% if item.strip() %}
+                            <li>{{ item.strip() }}</li>
+                            {% endif %}
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+
+                        <!-- Info Grid -->
+                        <div class="row g-3 mt-3">
+                            {% if formation.level_required %}
+                            <div class="col-md-6">
+                                <div class="formation-info-item">
+                                    <div class="formation-info-icon"><i class="fas fa-layer-group"></i></div>
+                                    <div>
+                                        <strong>Niveau requis</strong>
+                                        <p style="color: var(--gray); margin: 0; font-size: 0.9rem;">{{ formation.level_required }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if formation.duration %}
+                            <div class="col-md-6">
+                                <div class="formation-info-item">
+                                    <div class="formation-info-icon"><i class="fas fa-clock"></i></div>
+                                    <div>
+                                        <strong>Durée</strong>
+                                        <p style="color: var(--gray); margin: 0; font-size: 0.9rem;">{{ formation.duration }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="enrollment-sidebar fade-in">
+                    {% if formation.price %}
+                    <div class="price-display">
+                        <div class="amount">{{ formation.price|int }} DH</div>
+                        <div class="period">par mois</div>
+                    </div>
+                    {% endif %}
+
+                    <div style="margin-bottom: 20px;">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="formation-info-icon" style="width: 40px; height: 40px; font-size: 0.9rem;"><i class="fas fa-users"></i></div>
+                            <span style="font-size: 0.9rem;">Max {{ formation.max_students }} élèves par groupe</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="formation-info-icon" style="width: 40px; height: 40px; font-size: 0.9rem;"><i class="fas fa-certificate"></i></div>
+                            <span style="font-size: 0.9rem;">Attestation de formation</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="formation-info-icon" style="width: 40px; height: 40px; font-size: 0.9rem;"><i class="fas fa-file-pdf"></i></div>
+                            <span style="font-size: 0.9rem;">Supports de cours inclus</span>
+                        </div>
+                    </div>
+
+                    {% if current_user.is_authenticated %}
+                    <form action="{{ url_for('enroll', formation_id=formation.id) }}" method="POST">
+                        <button type="submit" class="btn-primary-custom w-100 justify-content-center">
+                            <i class="fas fa-user-plus"></i> S'inscrire à cette formation
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="btn-primary-custom w-100 justify-content-center">
+                        <i class="fas fa-user-plus"></i> S'inscrire maintenant
+                    </a>
+                    {% endif %}
+
+                    <div class="text-center mt-3">
+                        <a href="https://wa.me/212602739832?text=Bonjour, je suis intéressé(e) par la formation : {{ formation.title }}" 
+                           class="btn-outline-custom btn-sm-custom w-100 justify-content-center" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Plus d'infos sur WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

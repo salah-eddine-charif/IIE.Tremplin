@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Blog Éducatif{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Blog Éducatif</h1>
+        <p>Conseils, orientation, méthodes de travail et actualités éducatives</p>
+        <ul class="breadcrumb-custom">
+            <li><a href="{{ url_for('index') }}">Accueil</a></li>
+            <li>Blog</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Blog List -->
+<section class="section-padding">
+    <div class="container">
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <a href="{{ url_for('blog') }}" class="filter-tab {% if not current_category %}active{% endif %}">Tous</a>
+            <a href="{{ url_for('blog', category='orientation') }}" class="filter-tab {% if current_category == 'orientation' %}active{% endif %}">Orientation</a>
+            <a href="{{ url_for('blog', category='methodes') }}" class="filter-tab {% if current_category == 'methodes' %}active{% endif %}">Méthodes</a>
+            <a href="{{ url_for('blog', category='examens') }}" class="filter-tab {% if current_category == 'examens' %}active{% endif %}">Examens</a>
+            <a href="{{ url_for('blog', category='motivation') }}" class="filter-tab {% if current_category == 'motivation' %}active{% endif %}">Motivation</a>
+            <a href="{{ url_for('blog', category='informatique') }}" class="filter-tab {% if current_category == 'informatique' %}active{% endif %}">Informatique</a>
+        </div>
+
+        {% if posts.items %}
+        <div class="row g-4">
+            {% for post in posts.items %}
+            <div class="col-lg-4 col-md-6 fade-in">
+                <div class="blog-card">
+                    <div class="blog-card-header">
+                        <span class="blog-category-badge">{{ post.category }}</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <h4><a href="{{ url_for('blog_detail', slug=post.slug) }}">{{ post.title }}</a></h4>
+                        <p>{{ post.excerpt[:140] if post.excerpt else '' }}...</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> {{ post.published_at.strftime('%d/%m/%Y') if post.published_at else '' }}</span>
+                            <span><i class="far fa-eye"></i> {{ post.views }} vues</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if posts.pages > 1 %}
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if posts.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('blog', page=posts.prev_num, category=current_category) }}">Précédent</a>
+                </li>
+                {% endif %}
+                {% for page_num in posts.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                    {% if page_num %}
+                    <li class="page-item {% if page_num == posts.page %}active{% endif %}">
+                        <a class="page-link" href="{{ url_for('blog', page=page_num, category=current_category) }}">{{ page_num }}</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                    {% endif %}
+                {% endfor %}
+                {% if posts.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('blog', page=posts.next_num, category=current_category) }}">Suivant</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-newspaper"></i></div>
+            <h4>Aucun article trouvé</h4>
+            <p>Aucun article ne correspond à cette catégorie pour le moment.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
