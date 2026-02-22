@@ -1,0 +1,120 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Messages{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-header">
+    <h1>Messagerie</h1>
+    <p>Communiquez avec l'administration et vos enseignants.</p>
+</div>
+
+<!-- Send Message -->
+<div class="table-card" style="margin-bottom: 24px;">
+    <div class="table-card-header">
+        <h3>Nouveau message</h3>
+    </div>
+    <div style="padding: 24px;">
+        <form method="POST" action="{{ url_for('dashboard_send_message') }}">
+            <div class="form-group">
+                <label for="receiver_email">Destinataire (email)</label>
+                <input type="email" id="receiver_email" name="receiver_email" class="form-control" required placeholder="email@destinataire.com" value="admin@iietremplin.ma">
+            </div>
+            <div class="form-group">
+                <label for="subject">Sujet</label>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="Sujet du message">
+            </div>
+            <div class="form-group">
+                <label for="body">Message</label>
+                <textarea id="body" name="body" class="form-control" required placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+        </form>
+    </div>
+</div>
+
+<!-- Received Messages -->
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Messages reçus ({{ received|length }})</h3>
+    </div>
+    {% if received %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>De</th>
+                <th>Sujet</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in received %}
+            <tr class="{{ 'unread' if not msg.is_read }}" style="{{ 'font-weight: 600;' if not msg.is_read }}">
+                <td>{{ msg.sender.full_name }}</td>
+                <td>{{ msg.subject or '(Sans objet)' }}</td>
+                <td>{{ msg.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>
+                    {% if msg.is_read %}
+                    <span class="badge badge-completed">Lu</span>
+                    {% else %}
+                    <span class="badge badge-pending">Non lu</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline read-message" data-id="{{ msg.id }}" data-url="{{ url_for('dashboard_read_message', msg_id=msg.id) }}">Lire</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <h3>Aucun message reçu</h3>
+        <p>Vos messages apparaîtront ici.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Sent Messages -->
+<div class="table-card" style="margin-top: 24px;">
+    <div class="table-card-header">
+        <h3>Messages envoyés ({{ sent|length }})</h3>
+    </div>
+    {% if sent %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>À</th>
+                <th>Sujet</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in sent %}
+            <tr>
+                <td>{{ msg.receiver.full_name }}</td>
+                <td>{{ msg.subject or '(Sans objet)' }}</td>
+                <td>{{ msg.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <h3>Aucun message envoyé</h3>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Message Modal -->
+<div class="modal-overlay" id="messageModal">
+    <div class="modal">
+        <button class="modal-close">&times;</button>
+        <h2 class="msg-subject"></h2>
+        <p style="font-size: 0.85rem; color: var(--gray); margin-bottom: 16px;">
+            De : <span class="msg-sender"></span> — <span class="msg-date"></span>
+        </p>
+        <div class="msg-body" style="line-height: 1.7;"></div>
+    </div>
+</div>
+{% endblock %}

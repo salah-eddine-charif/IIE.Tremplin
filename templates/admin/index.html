@@ -1,0 +1,113 @@
+{% extends "admin/base.html" %}
+{% block title %}Administration{% endblock %}
+
+{% block admin_content %}
+<div class="dashboard-header">
+    <h1>Tableau de bord</h1>
+    <p>Vue d'ensemble de la plateforme IIE.Tremplin.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card red">
+        <h3>{{ stats.students }}</h3>
+        <p>Élèves inscrits</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.courses }}</h3>
+        <p>Formations actives</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.enrollments }}</h3>
+        <p>Inscriptions totales</p>
+    </div>
+    <div class="stat-card red">
+        <h3>{{ stats.payments_total|int }} DH</h3>
+        <p>Revenus totaux</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.pending_enrollments }}</h3>
+        <p>Inscriptions en attente</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.messages }}</h3>
+        <p>Messages non lus</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.groups }}</h3>
+        <p>Groupes actifs</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.blog_posts }}</h3>
+        <p>Articles de blog</p>
+    </div>
+</div>
+
+<!-- Recent Enrollments -->
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Dernières inscriptions</h3>
+        <a href="{{ url_for('admin_enrollments') }}" class="btn btn-sm btn-outline">Voir tout</a>
+    </div>
+    {% if recent_enrollments %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Élève</th>
+                <th>Formation</th>
+                <th>Statut</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in recent_enrollments %}
+            <tr>
+                <td>{{ e.user.full_name }}</td>
+                <td>{{ e.course.title }}</td>
+                <td>
+                    <span class="badge badge-{{ e.status }}">
+                        {% if e.status == 'pending' %}En attente
+                        {% elif e.status == 'active' %}Active
+                        {% elif e.status == 'completed' %}Terminée
+                        {% else %}Annulée{% endif %}
+                    </span>
+                </td>
+                <td>{{ e.enrolled_at.strftime('%d/%m/%Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><p>Aucune inscription récente.</p></div>
+    {% endif %}
+</div>
+
+<!-- Recent Contact Messages -->
+{% if recent_messages %}
+<div class="table-card" style="margin-top: 24px;">
+    <div class="table-card-header">
+        <h3>Messages de contact récents</h3>
+        <a href="{{ url_for('admin_contact_messages') }}" class="btn btn-sm btn-outline">Voir tout</a>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Sujet</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in recent_messages %}
+            <tr style="{{ 'font-weight: 600;' if not m.is_read }}">
+                <td>{{ m.name }}</td>
+                <td>{{ m.email }}</td>
+                <td>{{ m.subject }}</td>
+                <td>{{ m.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

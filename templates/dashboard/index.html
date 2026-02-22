@@ -1,0 +1,109 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Mon espace{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-header">
+    <h1>Bienvenue, {{ current_user.first_name }} !</h1>
+    <p>Voici un résumé de votre activité sur IIE.Tremplin.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card red">
+        <h3>{{ enrollments|length }}</h3>
+        <p>Formations inscrites</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ enrollments|selectattr('status', 'equalto', 'active')|list|length }}</h3>
+        <p>Formations actives</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ unread_messages }}</h3>
+        <p>Messages non lus</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ payments|length }}</h3>
+        <p>Paiements récents</p>
+    </div>
+</div>
+
+<!-- Recent Enrollments -->
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Mes inscriptions</h3>
+        <a href="{{ url_for('dashboard_courses') }}" class="btn btn-sm btn-outline">Voir tout</a>
+    </div>
+    {% if enrollments %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Formation</th>
+                <th>Catégorie</th>
+                <th>Statut</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in enrollments[:5] %}
+            <tr>
+                <td><strong>{{ e.course.title }}</strong></td>
+                <td>{{ e.course.category.name }}</td>
+                <td>
+                    <span class="badge badge-{{ e.status }}">
+                        {% if e.status == 'pending' %}En attente
+                        {% elif e.status == 'active' %}Active
+                        {% elif e.status == 'completed' %}Terminée
+                        {% else %}Annulée{% endif %}
+                    </span>
+                </td>
+                <td>{{ e.enrolled_at.strftime('%d/%m/%Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <h3>Aucune inscription</h3>
+        <p>Vous n'êtes inscrit à aucune formation pour le moment.</p>
+        <a href="{{ url_for('dashboard_courses') }}" class="btn btn-primary btn-sm" style="margin-top: 12px;">Découvrir les formations</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Recent Payments -->
+{% if payments %}
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Derniers paiements</h3>
+        <a href="{{ url_for('dashboard_payments') }}" class="btn btn-sm btn-outline">Voir tout</a>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Référence</th>
+                <th>Montant</th>
+                <th>Méthode</th>
+                <th>Statut</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments %}
+            <tr>
+                <td>{{ p.reference or '—' }}</td>
+                <td><strong>{{ p.amount|int }} DH</strong></td>
+                <td>{{ p.method or '—' }}</td>
+                <td>
+                    <span class="badge badge-{{ p.status }}">
+                        {% if p.status == 'completed' %}Payé
+                        {% elif p.status == 'pending' %}En attente
+                        {% else %}{{ p.status }}{% endif %}
+                    </span>
+                </td>
+                <td>{{ p.created_at.strftime('%d/%m/%Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

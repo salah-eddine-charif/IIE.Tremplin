@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Blog{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <span>/</span>
+            <span>Blog</span>
+        </div>
+        <h1>Blog <span class="text-red">éducatif</span></h1>
+        <p>Conseils, orientation, méthodes de travail et actualités pour réussir votre parcours.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Category Filter -->
+        <div class="blog-filter">
+            <a href="{{ url_for('blog') }}" class="{{ 'active' if not current_cat }}">Tous</a>
+            {% for cat in categories %}
+            <a href="{{ url_for('blog', category=cat.slug) }}" class="{{ 'active' if current_cat == cat.slug }}">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+
+        {% if posts.items %}
+        <div class="grid grid-3">
+            {% for post in posts.items %}
+            <a href="{{ url_for('blog_post', slug=post.slug) }}" class="blog-card">
+                <div class="blog-card-image">{{ post.title[:2]|upper }}</div>
+                <div class="blog-card-body">
+                    {% if post.category %}
+                    <span class="blog-card-category">{{ post.category.name }}</span>
+                    {% endif %}
+                    <h3 class="blog-card-title">{{ post.title }}</h3>
+                    <p class="blog-card-excerpt">{{ post.excerpt[:120] }}{% if post.excerpt and post.excerpt|length > 120 %}...{% endif %}</p>
+                    <div class="blog-card-meta">
+                        <span>{{ post.published_at.strftime('%d/%m/%Y') if post.published_at else '' }}</span>
+                        <span>{{ post.views }} lectures</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if posts.pages > 1 %}
+        <div class="pagination">
+            {% if posts.has_prev %}
+            <a href="{{ url_for('blog', page=posts.prev_num, category=current_cat) }}">Précédent</a>
+            {% endif %}
+            {% for page_num in posts.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                {% if page_num %}
+                    {% if page_num == posts.page %}
+                    <span class="active-page">{{ page_num }}</span>
+                    {% else %}
+                    <a href="{{ url_for('blog', page=page_num, category=current_cat) }}">{{ page_num }}</a>
+                    {% endif %}
+                {% else %}
+                <span>...</span>
+                {% endif %}
+            {% endfor %}
+            {% if posts.has_next %}
+            <a href="{{ url_for('blog', page=posts.next_num, category=current_cat) }}">Suivant</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📝</div>
+            <h3>Aucun article pour le moment</h3>
+            <p>De nouveaux articles seront publiés prochainement. Revenez bientôt !</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

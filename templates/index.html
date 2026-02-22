@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">Centre d'excellence à El Jadida</div>
+            <h1>Votre <span>tremplin</span> vers la réussite scolaire et professionnelle</h1>
+            <p>Soutien scolaire, universitaire et formations en informatique. Rejoignez IIE.Tremplin et donnez un nouvel élan à votre parcours académique.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('formations') }}" class="btn btn-primary btn-lg">Découvrir nos formations</a>
+                <a href="https://wa.me/212602739832" target="_blank" class="btn btn-whatsapp btn-lg">WhatsApp</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <h3 data-count="500" data-suffix="+">0</h3>
+                    <p>Élèves accompagnés</p>
+                </div>
+                <div class="hero-stat">
+                    <h3 data-count="15" data-suffix="+">0</h3>
+                    <p>Formations disponibles</p>
+                </div>
+                <div class="hero-stat">
+                    <h3 data-count="95" data-suffix="%">0</h3>
+                    <p>Taux de réussite</p>
+                </div>
+                <div class="hero-stat">
+                    <h3 data-count="5" data-suffix=" ans">0</h3>
+                    <p>D'expérience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Nos domaines de <span class="text-red">formation</span></h2>
+            <p class="section-subtitle">Des programmes adaptés à chaque niveau, du collège à l'université et au-delà.</p>
+        </div>
+        <div class="grid grid-3" style="margin-top: 16px;">
+            {% for cat in categories %}
+            <a href="{{ url_for('formation_category', slug=cat.slug) }}" class="category-card">
+                <div class="category-icon">
+                    {% if cat.slug == 'college' %}C
+                    {% elif cat.slug == 'lycee' %}L
+                    {% elif cat.slug == 'universitaire' %}U
+                    {% elif cat.slug == 'informatique' %}&#60;/&#62;
+                    {% elif cat.slug == 'data-science' %}AI
+                    {% else %}+{% endif %}
+                </div>
+                <h3>{{ cat.name }}</h3>
+                <p>{{ cat.description[:80] }}{% if cat.description|length > 80 %}...{% endif %}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Us Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="about-grid">
+            <div>
+                <h2 class="section-title">Pourquoi choisir <span class="text-red">IIE.Tremplin</span> ?</h2>
+                <p class="section-subtitle">Nous offrons un accompagnement personnalisé et des méthodes pédagogiques éprouvées.</p>
+                <div>
+                    <div class="feature-card">
+                        <div class="feature-number">1</div>
+                        <div>
+                            <h4>Enseignants qualifiés</h4>
+                            <p>Des professeurs expérimentés et passionnés, spécialisés dans leurs domaines.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-number">2</div>
+                        <div>
+                            <h4>Suivi personnalisé</h4>
+                            <p>Un accompagnement individuel pour identifier et combler les lacunes de chaque élève.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-number">3</div>
+                        <div>
+                            <h4>Petits groupes</h4>
+                            <p>Des classes à effectif réduit pour une meilleure interaction et attention.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-number">4</div>
+                        <div>
+                            <h4>Résultats prouvés</h4>
+                            <p>95% de taux de réussite au Baccalauréat et aux examens universitaires.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">IIE</div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Courses -->
+<section class="section">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Formations <span class="text-red">populaires</span></h2>
+            <p class="section-subtitle">Découvrez nos formations les plus demandées par nos élèves et étudiants.</p>
+        </div>
+        <div class="grid grid-3" style="margin-top: 16px;">
+            {% for course in courses %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        {% if course.category.slug == 'college' %}C
+                        {% elif course.category.slug == 'lycee' %}L
+                        {% elif course.category.slug == 'universitaire' %}U
+                        {% elif course.category.slug == 'informatique' %}&#60;/&#62;
+                        {% elif course.category.slug == 'data-science' %}AI
+                        {% else %}+{% endif %}
+                    </div>
+                    <h3 class="card-title">{{ course.title }}</h3>
+                    <p class="card-text">{{ course.description[:100] }}{% if course.description|length > 100 %}...{% endif %}</p>
+                </div>
+                <div class="card-footer">
+                    <span style="font-weight: 700; color: var(--red);">{{ course.price|int }} DH</span>
+                    <a href="{{ url_for('formation_detail', slug=course.slug) }}" class="btn btn-sm btn-outline">Détails</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center" style="margin-top: 40px;">
+            <a href="{{ url_for('formations') }}" class="btn btn-dark">Voir toutes les formations</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Ce que disent nos <span class="text-red">élèves</span></h2>
+            <p class="section-subtitle">Des témoignages authentiques de nos élèves et de leurs parents.</p>
+        </div>
+        <div class="grid grid-3" style="margin-top: 16px;">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Grâce à IIE.Tremplin, j'ai obtenu 18/20 en maths au Bac. Les professeurs sont excellents et les méthodes très efficaces."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">YA</div>
+                    <div>
+                        <div class="testimonial-name">Yassine A.</div>
+                        <div class="testimonial-role">2ème Bac Sciences Maths</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"La formation en développement web m'a permis de décrocher mon premier stage. Le programme est complet et très pratique."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SK</div>
+                    <div>
+                        <div class="testimonial-name">Sara K.</div>
+                        <div class="testimonial-role">Formation Informatique</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Mon fils a considérablement amélioré ses résultats depuis qu'il suit les cours chez IIE.Tremplin. Je recommande vivement !"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">FM</div>
+                    <div>
+                        <div class="testimonial-name">Fatima M.</div>
+                        <div class="testimonial-role">Parent d'élève — Collège</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Preview -->
+{% if posts %}
+<section class="section">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Derniers <span class="text-red">articles</span></h2>
+            <p class="section-subtitle">Conseils, orientation et actualités pour réussir votre parcours.</p>
+        </div>
+        <div class="grid grid-3" style="margin-top: 16px;">
+            {% for post in posts %}
+            <a href="{{ url_for('blog_post', slug=post.slug) }}" class="blog-card">
+                <div class="blog-card-image">{{ post.title[:2]|upper }}</div>
+                <div class="blog-card-body">
+                    {% if post.category %}
+                    <span class="blog-card-category">{{ post.category.name }}</span>
+                    {% endif %}
+                    <h3 class="blog-card-title">{{ post.title }}</h3>
+                    <p class="blog-card-excerpt">{{ post.excerpt[:100] }}{% if post.excerpt|length > 100 %}...{% endif %}</p>
+                    <div class="blog-card-meta">
+                        <span>{{ post.published_at.strftime('%d/%m/%Y') if post.published_at else '' }}</span>
+                        <span>{{ post.views }} lectures</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        <div class="text-center" style="margin-top: 40px;">
+            <a href="{{ url_for('blog') }}" class="btn btn-outline">Voir tous les articles</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Prêt à réussir avec IIE.Tremplin ?</h2>
+        <p>Inscrivez-vous dès maintenant et bénéficiez d'un accompagnement personnalisé pour atteindre vos objectifs.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-white btn-lg">S'inscrire maintenant</a>
+            <a href="https://wa.me/212602739832" target="_blank" class="btn btn-whatsapp btn-lg">Nous contacter</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

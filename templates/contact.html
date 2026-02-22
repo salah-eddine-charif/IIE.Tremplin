@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <span>/</span>
+            <span>Contact</span>
+        </div>
+        <h1>Contactez-<span class="text-red">nous</span></h1>
+        <p>Une question ? N'hésitez pas à nous contacter. Nous vous répondrons dans les plus brefs délais.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+            <div>
+                <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 24px;">Nos coordonnées</h2>
+
+                <div class="contact-info-card">
+                    <h4>Adresse</h4>
+                    <p>Lotis Hassna 2, Jabrane Khalil Jabrane, El Jadida, Maroc</p>
+                </div>
+
+                <div class="contact-info-card">
+                    <h4>Téléphone</h4>
+                    <p>08.08.52.74.91</p>
+                </div>
+
+                <div class="contact-info-card">
+                    <h4>Email</h4>
+                    <p>iie.tremplin@gmail.com</p>
+                </div>
+
+                <div class="contact-info-card">
+                    <h4>WhatsApp</h4>
+                    <p>06.02.73.98.32</p>
+                    <a href="https://wa.me/212602739832" target="_blank" class="btn btn-whatsapp btn-sm" style="margin-top: 8px;">Envoyer un message</a>
+                </div>
+
+                <div class="contact-info-card">
+                    <h4>Horaires d'ouverture</h4>
+                    <p>Lundi — Samedi : 09h00 — 21h00</p>
+                    <p>Dimanche : Fermé</p>
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <h4 style="font-weight: 700; margin-bottom: 12px;">Suivez-nous</h4>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/profile.php?id=100095525376003" target="_blank">Fb</a>
+                        <a href="https://www.instagram.com/iie.tremplin/" target="_blank">Ig</a>
+                        <a href="https://www.linkedin.com/company/42434845/" target="_blank">Li</a>
+                        <a href="https://www.youtube.com/@iietremplin" target="_blank">Yt</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-card">
+                <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 24px;">Envoyez-nous un message</h2>
+                <form method="POST" action="{{ url_for('contact') }}">
+                    <div class="form-group">
+                        <label for="name">Nom complet *</label>
+                        <input type="text" id="name" name="name" class="form-control" required placeholder="Votre nom complet">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" class="form-control" required placeholder="votre@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="06 XX XX XX XX">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet *</label>
+                        <select id="subject" name="subject" class="form-control" required>
+                            <option value="">Choisir un sujet</option>
+                            <option value="Inscription">Inscription à une formation</option>
+                            <option value="Information">Demande d'information</option>
+                            <option value="Tarifs">Renseignement sur les tarifs</option>
+                            <option value="Partenariat">Proposition de partenariat</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" class="form-control" required placeholder="Votre message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map placeholder -->
+<section style="background: var(--light-gray); padding: 60px 0; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;">Nous trouver</h2>
+        <p style="color: var(--gray); margin-bottom: 24px;">Lotis Hassna 2, Jabrane Khalil Jabrane, El Jadida, Maroc</p>
+        <div style="background: var(--dark); border-radius: var(--radius); height: 300px; display: flex; align-items: center; justify-content: center; color: var(--white);">
+            <div>
+                <p style="font-size: 2rem; font-weight: 800; margin-bottom: 8px;">📍 El Jadida</p>
+                <a href="https://g.co/kgs/KiF7nGs" target="_blank" class="btn btn-primary btn-sm">Voir sur Google Maps</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <span>/</span>
+            <a href="{{ url_for('formations') }}">Formations</a>
+            <span>/</span>
+            <a href="{{ url_for('formation_category', slug=course.category.slug) }}">{{ course.category.name }}</a>
+            <span>/</span>
+            <span>{{ course.title }}</span>
+        </div>
+        <h1>{{ course.title }}</h1>
+        <p>{{ course.category.name }}</p>
+    </div>
+</section>
+
+<section class="course-detail">
+    <div class="container">
+        <div class="course-detail-grid">
+            <div class="course-info">
+                <h2>Description</h2>
+                <p>{{ course.description }}</p>
+
+                {% if course.objectives %}
+                <h2>Objectifs de la formation</h2>
+                <ul>
+                    {% for obj in course.objectives.split('\n') %}
+                    {% if obj.strip() %}
+                    <li>{{ obj.strip() }}</li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                {% if course.program %}
+                <h2>Programme</h2>
+                <ul>
+                    {% for item in course.program.split('\n') %}
+                    {% if item.strip() %}
+                    <li>{{ item.strip() }}</li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                {% if course.level_required %}
+                <h2>Niveau requis</h2>
+                <p>{{ course.level_required }}</p>
+                {% endif %}
+            </div>
+
+            <div class="course-sidebar">
+                <div class="course-sidebar-card">
+                    <div class="course-price">{{ course.price|int }} DH</div>
+                    <div class="course-price-label">par mois</div>
+
+                    <div class="course-meta">
+                        {% if course.duration %}
+                        <div class="course-meta-item">
+                            <span>Durée</span>
+                            <span>{{ course.duration }}</span>
+                        </div>
+                        {% endif %}
+                        <div class="course-meta-item">
+                            <span>Catégorie</span>
+                            <span>{{ course.category.name }}</span>
+                        </div>
+                        {% if course.level_required %}
+                        <div class="course-meta-item">
+                            <span>Niveau</span>
+                            <span>{{ course.level_required }}</span>
+                        </div>
+                        {% endif %}
+                        <div class="course-meta-item">
+                            <span>Places max</span>
+                            <span>{{ course.max_students }} élèves</span>
+                        </div>
+                        <div class="course-meta-item">
+                            <span>Inscrits</span>
+                            <span>{{ course.enrolled_count }}</span>
+                        </div>
+                    </div>
+
+                    <form action="{{ url_for('inscription', slug=course.slug) }}" method="POST">
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">S'inscrire à cette formation</button>
+                    </form>
+
+                    <div style="text-align: center; margin-top: 16px;">
+                        <a href="https://wa.me/212602739832?text=Bonjour, je suis intéressé(e) par la formation : {{ course.title }}" target="_blank" class="btn btn-whatsapp btn-block">Demander des infos via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

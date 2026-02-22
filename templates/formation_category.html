@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <span>/</span>
+            <a href="{{ url_for('formations') }}">Formations</a>
+            <span>/</span>
+            <span>{{ category.name }}</span>
+        </div>
+        <h1>{{ category.name }}</h1>
+        <p>{{ category.description }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if courses %}
+        <div class="grid grid-3">
+            {% for course in courses %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">
+                        {% if category.slug == 'college' %}C
+                        {% elif category.slug == 'lycee' %}L
+                        {% elif category.slug == 'universitaire' %}U
+                        {% elif category.slug == 'informatique' %}&#60;/&#62;
+                        {% elif category.slug == 'data-science' %}AI
+                        {% else %}+{% endif %}
+                    </div>
+                    <h3 class="card-title">{{ course.title }}</h3>
+                    <p class="card-text">{{ course.description[:120] }}{% if course.description|length > 120 %}...{% endif %}</p>
+                    <div style="margin-top: 16px; display: flex; gap: 16px; font-size: 0.85rem; color: var(--gray);">
+                        {% if course.duration %}<span>{{ course.duration }}</span>{% endif %}
+                        {% if course.level_required %}<span>{{ course.level_required }}</span>{% endif %}
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span style="font-weight: 700; color: var(--red);">{{ course.price|int }} DH</span>
+                    <a href="{{ url_for('formation_detail', slug=course.slug) }}" class="btn btn-sm btn-primary">Voir le programme</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📚</div>
+            <h3>Aucune formation disponible</h3>
+            <p>De nouvelles formations seront bientôt ajoutées dans cette catégorie.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

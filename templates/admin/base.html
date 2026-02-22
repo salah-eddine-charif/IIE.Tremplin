@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Admin Sidebar -->
+    <aside class="dashboard-sidebar admin-sidebar">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar" style="background: var(--red);">A</div>
+            <h4>{{ current_user.full_name }}</h4>
+            <p>Administrateur</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' }}">Tableau de bord</a>
+            <a href="{{ url_for('admin_students') }}" class="{{ 'active' if request.endpoint == 'admin_students' }}">Élèves</a>
+            <a href="{{ url_for('admin_courses') }}" class="{{ 'active' if request.endpoint == 'admin_courses' }}">Formations</a>
+            <a href="{{ url_for('admin_enrollments') }}" class="{{ 'active' if request.endpoint == 'admin_enrollments' }}">Inscriptions</a>
+            <a href="{{ url_for('admin_groups') }}" class="{{ 'active' if request.endpoint == 'admin_groups' }}">Groupes</a>
+            <a href="{{ url_for('admin_payments') }}" class="{{ 'active' if request.endpoint == 'admin_payments' }}">Paiements</a>
+            <a href="{{ url_for('admin_files') }}" class="{{ 'active' if request.endpoint == 'admin_files' }}">Fichiers</a>
+            <a href="{{ url_for('admin_blog') }}" class="{{ 'active' if request.endpoint == 'admin_blog' }}">Blog</a>
+            <a href="{{ url_for('admin_contact_messages') }}" class="{{ 'active' if request.endpoint == 'admin_contact_messages' }}">Messages contact</a>
+            <a href="{{ url_for('admin_stats') }}" class="{{ 'active' if request.endpoint == 'admin_stats' }}">Statistiques</a>
+            <a href="{{ url_for('index') }}">Voir le site</a>
+            <a href="{{ url_for('logout') }}">Déconnexion</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <button class="sidebar-toggle btn btn-sm btn-dark" style="display: none; margin-bottom: 16px;">Menu</button>
+        {% block admin_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block scripts %}
+<style>
+@media (max-width: 768px) {
+    .sidebar-toggle { display: inline-flex !important; }
+}
+</style>
+{% endblock %}

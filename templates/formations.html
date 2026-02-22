@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Nos Formations{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <span>/</span>
+            <span>Formations</span>
+        </div>
+        <h1>Nos <span class="text-red">Formations</span></h1>
+        <p>Du soutien scolaire aux formations professionnelles en informatique, trouvez le programme qui vous correspond.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% for cat in categories %}
+        <div style="margin-bottom: 64px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+                <div>
+                    <h2 class="section-title" style="margin-bottom: 4px;">{{ cat.name }}</h2>
+                    <p style="color: var(--gray); font-size: 0.95rem;">{{ cat.description }}</p>
+                </div>
+                <a href="{{ url_for('formation_category', slug=cat.slug) }}" class="btn btn-sm btn-outline">Voir tout</a>
+            </div>
+            <div class="grid grid-3">
+                {% for course in cat.courses.filter_by(is_active=True).limit(3).all() %}
+                <div class="card">
+                    <div class="card-body">
+                        <div class="card-icon">
+                            {% if cat.slug == 'college' %}C
+                            {% elif cat.slug == 'lycee' %}L
+                            {% elif cat.slug == 'universitaire' %}U
+                            {% elif cat.slug == 'informatique' %}&#60;/&#62;
+                            {% elif cat.slug == 'data-science' %}AI
+                            {% else %}+{% endif %}
+                        </div>
+                        <h3 class="card-title">{{ course.title }}</h3>
+                        <p class="card-text">{{ course.description[:100] }}{% if course.description|length > 100 %}...{% endif %}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-weight: 700; color: var(--red);">{{ course.price|int }} DH</span>
+                        <a href="{{ url_for('formation_detail', slug=course.slug) }}" class="btn btn-sm btn-outline">Détails</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Vous ne trouvez pas ce que vous cherchez ?</h2>
+        <p>Contactez-nous et nous créerons un programme adapté à vos besoins spécifiques.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('contact') }}" class="btn btn-white btn-lg">Nous contacter</a>
+            <a href="https://wa.me/212602739832" target="_blank" class="btn btn-whatsapp btn-lg">WhatsApp</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

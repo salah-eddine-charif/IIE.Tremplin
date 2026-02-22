@@ -1,0 +1,53 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Supports de cours{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-header">
+    <h1>Supports de cours</h1>
+    <p>Téléchargez les PDF, TD, TP et corrections de vos formations actives.</p>
+</div>
+
+{% if files %}
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Fichiers disponibles ({{ files|length }})</h3>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Formation</th>
+                <th>Type</th>
+                <th>Taille</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in files %}
+            <tr>
+                <td><strong>{{ f.title }}</strong></td>
+                <td>{{ f.course.title }}</td>
+                <td>
+                    <span class="badge badge-active">
+                        {{ f.file_type|upper if f.file_type else 'PDF' }}
+                    </span>
+                </td>
+                <td>{{ '%.1f'|format(f.file_size / 1024 / 1024) if f.file_size else '—' }} Mo</td>
+                <td>{{ f.created_at.strftime('%d/%m/%Y') }}</td>
+                <td>
+                    <a href="{{ url_for('dashboard_download', file_id=f.id) }}" class="btn btn-sm btn-primary">Télécharger</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state" style="background: var(--white); border-radius: var(--radius);">
+    <div class="empty-state-icon">📄</div>
+    <h3>Aucun fichier disponible</h3>
+    <p>Les supports de cours seront disponibles une fois votre inscription validée.</p>
+</div>
+{% endif %}
+{% endblock %}

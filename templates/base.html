@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}IIE.Tremplin{% endblock %} — Centre de Soutien &amp; Formation</title>
+    <meta name="description" content="{% block description %}IIE.Tremplin — Centre de soutien scolaire, universitaire et formation en informatique à El Jadida, Maroc.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-inner">
+                <a href="{{ url_for('index') }}" class="navbar-brand">
+                    IIE<span class="brand-dot">.</span>Tremplin
+                </a>
+                <div class="nav-links">
+                    <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Accueil</a>
+                    <a href="{{ url_for('formations') }}" class="{{ 'active' if request.endpoint in ['formations', 'formation_category', 'formation_detail'] }}">Formations</a>
+                    <a href="{{ url_for('blog') }}" class="{{ 'active' if request.endpoint in ['blog', 'blog_post'] }}">Blog</a>
+                    <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">À propos</a>
+                    <a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a>
+                </div>
+                <div class="nav-actions">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'admin' %}
+                            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-outline">Admin</a>
+                        {% else %}
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-sm btn-outline">Mon espace</a>
+                        {% endif %}
+                        <a href="{{ url_for('logout') }}" class="btn btn-sm btn-dark">Déconnexion</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline">Connexion</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-sm btn-primary">Inscription</a>
+                    {% endif %}
+                </div>
+                <button class="mobile-toggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="{{ url_for('index') }}">Accueil</a>
+        <a href="{{ url_for('formations') }}">Formations</a>
+        <a href="{{ url_for('blog') }}">Blog</a>
+        <a href="{{ url_for('about') }}">À propos</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        {% if current_user.is_authenticated %}
+            {% if current_user.role == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}">Administration</a>
+            {% else %}
+                <a href="{{ url_for('dashboard') }}">Mon espace</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}" class="btn btn-dark btn-block">Déconnexion</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline btn-block">Connexion</a>
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-block">Inscription</a>
+        {% endif %}
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            <span>{{ message }}</span>
+            <button class="flash-close">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">IIE<span>.</span>Tremplin</div>
+                    <p class="footer-desc">Centre de soutien scolaire, universitaire et formation en informatique. Nous accompagnons les élèves et étudiants vers la réussite depuis El Jadida.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/profile.php?id=100095525376003" target="_blank" title="Facebook">Fb</a>
+                        <a href="https://www.instagram.com/iie.tremplin/" target="_blank" title="Instagram">Ig</a>
+                        <a href="https://www.linkedin.com/company/42434845/" target="_blank" title="LinkedIn">Li</a>
+                        <a href="https://www.youtube.com/@iietremplin" target="_blank" title="YouTube">Yt</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Formations</h4>
+                    <div class="footer-links">
+                        <a href="{{ url_for('formation_category', slug='college') }}">Collège</a>
+                        <a href="{{ url_for('formation_category', slug='lycee') }}">Lycée</a>
+                        <a href="{{ url_for('formation_category', slug='universitaire') }}">Universitaire</a>
+                        <a href="{{ url_for('formation_category', slug='informatique') }}">Informatique</a>
+                        <a href="{{ url_for('formation_category', slug='data-science') }}">Data Science & IA</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Liens utiles</h4>
+                    <div class="footer-links">
+                        <a href="{{ url_for('about') }}">À propos</a>
+                        <a href="{{ url_for('blog') }}">Blog</a>
+                        <a href="{{ url_for('contact') }}">Contact</a>
+                        <a href="{{ url_for('register') }}">Inscription</a>
+                        <a href="{{ url_for('login') }}">Connexion</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <p>Lotis Hassna 2, Jabrane Khalil Jabrane, El Jadida, Maroc</p>
+                        <p>08.08.52.74.91</p>
+                        <p>iie.tremplin@gmail.com</p>
+                        <p>WhatsApp : 06.02.73.98.32</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; {{ now().year if now is defined else '2026' }} IIE.Tremplin — Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/212602739832" target="_blank" class="whatsapp-float" title="Contactez-nous sur WhatsApp">W</a>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,70 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Notes & Suivi{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-header">
+    <h1>Notes & Suivi</h1>
+    <p>Consultez vos notes et votre progression dans chaque formation.</p>
+</div>
+
+{% if enrollments %}
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Suivi par formation</h3>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Formation</th>
+                <th>Statut</th>
+                <th>Note</th>
+                <th>Observations</th>
+                <th>Inscrit le</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in enrollments %}
+            <tr>
+                <td><strong>{{ e.course.title }}</strong></td>
+                <td>
+                    <span class="badge badge-{{ e.status }}">
+                        {% if e.status == 'pending' %}En attente
+                        {% elif e.status == 'active' %}En cours
+                        {% elif e.status == 'completed' %}Terminée
+                        {% else %}Annulée{% endif %}
+                    </span>
+                </td>
+                <td>
+                    {% if e.grade is not none %}
+                    <strong style="color: {% if e.grade >= 14 %}#059669{% elif e.grade >= 10 %}#d97706{% else %}var(--red){% endif %};">
+                        {{ '%.1f'|format(e.grade) }}/20
+                    </strong>
+                    {% else %}
+                    <span style="color: var(--gray);">—</span>
+                    {% endif %}
+                </td>
+                <td>{{ e.notes or '—' }}</td>
+                <td>{{ e.enrolled_at.strftime('%d/%m/%Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if enrollments|selectattr('grade')|list %}
+<div class="stats-grid" style="margin-top: 24px;">
+    <div class="stat-card red">
+        <h3>{{ '%.1f'|format(enrollments|selectattr('grade')|map(attribute='grade')|list|sum / (enrollments|selectattr('grade')|list|length or 1)) }}/20</h3>
+        <p>Moyenne générale</p>
+    </div>
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state" style="background: var(--white); border-radius: var(--radius);">
+    <div class="empty-state-icon">📊</div>
+    <h3>Aucune note disponible</h3>
+    <p>Vos notes apparaîtront ici une fois que vous serez inscrit à des formations.</p>
+</div>
+{% endif %}
+{% endblock %}

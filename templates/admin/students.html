@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% block title %}Gestion des élèves{% endblock %}
+
+{% block admin_content %}
+<div class="dashboard-header">
+    <h1>Gestion des élèves</h1>
+    <p>{{ students|length }} élèves inscrits sur la plateforme.</p>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Liste des élèves</h3>
+    </div>
+    {% if students %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th>Niveau</th>
+                <th>Statut</th>
+                <th>Inscrit le</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td><strong>{{ s.full_name }}</strong></td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.phone or '—' }}</td>
+                <td>{{ s.student_profile.level if s.student_profile else '—' }}</td>
+                <td>
+                    {% if s.is_active %}
+                    <span class="badge badge-active">Actif</span>
+                    {% else %}
+                    <span class="badge badge-cancelled">Désactivé</span>
+                    {% endif %}
+                </td>
+                <td>{{ s.created_at.strftime('%d/%m/%Y') }}</td>
+                <td>
+                    <form action="{{ url_for('admin_toggle_student', user_id=s.id) }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-sm {{ 'btn-outline' if s.is_active else 'btn-primary' }}">
+                            {{ 'Désactiver' if s.is_active else 'Activer' }}
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><p>Aucun élève inscrit.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

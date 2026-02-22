@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}À propos{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <span>/</span>
+            <span>À propos</span>
+        </div>
+        <h1>À propos d'<span class="text-red">IIE.Tremplin</span></h1>
+        <p>Découvrez notre mission, nos valeurs et notre engagement pour la réussite de chaque élève.</p>
+    </div>
+</section>
+
+<!-- Mission -->
+<section class="section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2>Notre <span class="text-red">mission</span></h2>
+                <p>IIE.Tremplin est un centre d'excellence dédié à l'accompagnement scolaire, universitaire et professionnel. Fondé à El Jadida, notre centre a pour vocation de fournir un enseignement de qualité et un suivi personnalisé à chaque élève.</p>
+                <p>Nous croyons que chaque étudiant possède un potentiel unique. Notre rôle est de l'aider à le révéler et à le développer grâce à des méthodes pédagogiques innovantes et un encadrement bienveillant.</p>
+                <p>De la préparation aux examens nationaux aux formations en informatique et intelligence artificielle, nous offrons un parcours complet pour préparer les jeunes aux défis de demain.</p>
+            </div>
+            <div class="about-image">IIE.T</div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Nos <span class="text-red">valeurs</span></h2>
+            <p class="section-subtitle">Les principes qui guident notre action au quotidien.</p>
+        </div>
+        <div class="grid grid-4" style="margin-top: 16px;">
+            <div class="value-item">
+                <h4>Excellence</h4>
+                <p>Nous visons l'excellence dans tout ce que nous faisons, de la qualité des cours à l'accompagnement des élèves.</p>
+            </div>
+            <div class="value-item">
+                <h4>Bienveillance</h4>
+                <p>Un environnement chaleureux et encourageant où chaque élève se sent soutenu et valorisé.</p>
+            </div>
+            <div class="value-item">
+                <h4>Innovation</h4>
+                <p>Des méthodes pédagogiques modernes et des outils numériques pour un apprentissage efficace.</p>
+            </div>
+            <div class="value-item">
+                <h4>Engagement</h4>
+                <p>Un engagement total envers la réussite de chaque élève, avec un suivi régulier et personnalisé.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Numbers -->
+<section class="section">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">IIE.Tremplin en <span class="text-red">chiffres</span></h2>
+            <p class="section-subtitle">Des résultats concrets qui témoignent de notre engagement.</p>
+        </div>
+        <div class="grid grid-4" style="margin-top: 16px;">
+            <div class="stat-card red" style="text-align: center;">
+                <h3 data-count="500" data-suffix="+">0</h3>
+                <p>Élèves accompagnés</p>
+            </div>
+            <div class="stat-card red" style="text-align: center;">
+                <h3 data-count="95" data-suffix="%">0</h3>
+                <p>Taux de réussite</p>
+            </div>
+            <div class="stat-card red" style="text-align: center;">
+                <h3 data-count="15" data-suffix="+">0</h3>
+                <p>Formations</p>
+            </div>
+            <div class="stat-card red" style="text-align: center;">
+                <h3 data-count="20" data-suffix="+">0</h3>
+                <p>Enseignants</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Nos <span class="text-red">services</span></h2>
+            <p class="section-subtitle">Un accompagnement complet pour tous les niveaux.</p>
+        </div>
+        <div class="grid grid-3" style="margin-top: 16px;">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">S</div>
+                    <h3 class="card-title">Soutien scolaire</h3>
+                    <p class="card-text">Cours de soutien pour le collège et le lycée dans toutes les matières principales : maths, physique, français, anglais.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">U</div>
+                    <h3 class="card-title">Soutien universitaire</h3>
+                    <p class="card-text">Accompagnement pour les étudiants universitaires : analyse, algèbre, probabilités, informatique et plus encore.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">&#60;/&#62;</div>
+                    <h3 class="card-title">Formation informatique</h3>
+                    <p class="card-text">Développement web, mobile, Python, Data Science et Intelligence Artificielle avec des projets pratiques.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">E</div>
+                    <h3 class="card-title">Préparation aux examens</h3>
+                    <p class="card-text">Préparation intensive au Baccalauréat, aux examens régionaux et aux concours d'accès aux grandes écoles.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">O</div>
+                    <h3 class="card-title">Orientation</h3>
+                    <p class="card-text">Conseil et accompagnement dans le choix de la filière et de l'orientation post-bac adaptée à chaque profil.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">P</div>
+                    <h3 class="card-title">Accompagnement pédagogique</h3>
+                    <p class="card-text">Méthodologie de travail, gestion du temps, techniques de mémorisation et développement de la confiance en soi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Rejoignez la famille IIE.Tremplin</h2>
+        <p>Ensemble, construisons votre réussite. Inscrivez-vous dès aujourd'hui !</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-white btn-lg">S'inscrire</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-white btn-lg" style="background: transparent; border-color: var(--white); color: var(--white);">Nous contacter</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <span>/</span>
+            <a href="{{ url_for('blog') }}">Blog</a>
+            <span>/</span>
+            <span>{{ post.title[:40] }}{% if post.title|length > 40 %}...{% endif %}</span>
+        </div>
+        <h1>{{ post.title }}</h1>
+        <p>
+            {% if post.category %}{{ post.category.name }} — {% endif %}
+            {{ post.published_at.strftime('%d %B %Y') if post.published_at else '' }}
+            {% if post.author %} — Par {{ post.author.full_name }}{% endif %}
+            — {{ post.views }} lectures
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 48px;">
+            <div class="blog-content" style="padding: 0; max-width: none;">
+                {{ post.content|safe }}
+
+                <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--light-gray);">
+                    <a href="{{ url_for('blog') }}" class="btn btn-outline">Retour au blog</a>
+                </div>
+            </div>
+
+            <div>
+                {% if recent %}
+                <div class="blog-sidebar">
+                    <h3>Articles récents</h3>
+                    {% for r in recent %}
+                    <a href="{{ url_for('blog_post', slug=r.slug) }}" style="display: block; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.06);">
+                        <div style="font-weight: 600; font-size: 0.9rem; color: var(--black); margin-bottom: 4px;">{{ r.title }}</div>
+                        <div style="font-size: 0.8rem; color: var(--gray);">{{ r.published_at.strftime('%d/%m/%Y') if r.published_at else '' }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div style="margin-top: 24px; background: var(--red); color: var(--white); border-radius: var(--radius); padding: 32px; text-align: center;">
+                    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px;">Besoin d'aide ?</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 16px;">Inscrivez-vous à nos formations et bénéficiez d'un accompagnement personnalisé.</p>
+                    <a href="{{ url_for('register') }}" class="btn btn-white btn-sm">S'inscrire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
